@@ -78,13 +78,13 @@ if (window.parent !== window) (function () {
     </sc-if>
 
     <sc-if value="{{ supported }}" hint-placeholder-val="{{ true }}">
-      <div style="display: flex; flex-direction: column; gap: clamp(10px, 3vw, 14px);">
+      <div style="display: flex; flex-direction: column; gap: clamp(8px, 2vw, 10px);">
 
         <div style="display: flex; flex-direction: column; gap: 6px;">
           <div style="font-family: 'Patrick Hand SC', cursive; font-size: 12px; letter-spacing: .16em; color: #8a8378;">CLIP · 22 SOURCES</div>
           <div role="tablist" aria-label="Clip groups" style="display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 6px;">
             <sc-for list="{{ groups }}" as="g" hint-placeholder-count="5">
-              <button type="button" role="tab" aria-selected="{{ g.onStr }}" data-group="{{ g.id }}" onClick="{{ g.pick }}" style="min-width: 0; min-height: 44px; padding: 6px 10px; justify-content: center; border: 2.5px solid #2a2622; background: {{ g.bg }}; color: {{ g.fg }}; font-family: 'Patrick Hand SC', cursive; font-size: 13px; letter-spacing: .1em; cursor: pointer; white-space: nowrap; display: flex; align-items: center; gap: 7px;" style-hover="background: {{ g.hoverBg }};">
+              <button type="button" role="tab" aria-selected="{{ g.onStr }}" data-group="{{ g.id }}" onClick="{{ g.pick }}" style="min-width: 0; min-height: 36px; padding: 4px 9px; justify-content: center; border: 2.5px solid #2a2622; background: {{ g.bg }}; color: {{ g.fg }}; font-family: 'Patrick Hand SC', cursive; font-size: 13px; letter-spacing: .1em; cursor: pointer; white-space: nowrap; display: flex; align-items: center; gap: 7px;" style-hover="background: {{ g.hoverBg }};">
                 <span>{{ g.label }}</span>
                 <sc-if value="{{ g.holdsClip }}" hint-placeholder-val="{{ false }}"><span style="width: 7px; height: 7px; border-radius: 50%; background: #e0785c;"></span></sc-if>
               </button>
@@ -92,7 +92,7 @@ if (window.parent !== window) (function () {
           </div>
           <div role="radiogroup" aria-label="Clip" style="display: grid; grid-template-columns: {{ clipCols }}; gap: 6px;">
             <sc-for list="{{ clips }}" as="c" hint-placeholder-count="5">
-              <button type="button" role="radio" aria-checked="{{ c.onStr }}" data-clip="{{ c.id }}" onClick="{{ c.pick }}" style="min-width: 0; min-height: 44px; padding: 8px 12px; border: 2.5px solid #2a2622; background: {{ c.bg }}; color: {{ c.fg }}; font-family: 'Patrick Hand SC', cursive; font-size: {{ clipSize }}; letter-spacing: .1em; cursor: pointer; text-align: center; line-height: 1.2;" style-hover="background: {{ c.hoverBg }};">{{ c.label }}</button>
+              <button type="button" role="radio" aria-checked="{{ c.onStr }}" data-clip="{{ c.id }}" onClick="{{ c.pick }}" style="min-width: 0; min-height: 36px; padding: 5px 10px; border: 2.5px solid #2a2622; background: {{ c.bg }}; color: {{ c.fg }}; font-family: 'Patrick Hand SC', cursive; font-size: {{ clipSize }}; letter-spacing: .1em; cursor: pointer; text-align: center; line-height: 1.2;" style-hover="background: {{ c.hoverBg }};">{{ c.label }}</button>
             </sc-for>
           </div>
         </div>
@@ -100,27 +100,27 @@ if (window.parent !== window) (function () {
         <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 10px 14px; align-items: end;">
           <div style="display: flex; flex-direction: column; gap: 6px;">
             <div style="font-family: 'Patrick Hand SC', cursive; font-size: 12px; letter-spacing: .16em; color: #8a8378;">{{ playLabel }}</div>
-            <button type="button" id="play" aria-pressed="{{ playingStr }}" onClick="{{ toggle }}" style="min-height: 60px; padding: 10px 18px; border: 3px solid #2a2622; background: {{ playBg }}; color: {{ playFg }}; display: flex; align-items: center; justify-content: center; gap: 12px; font-family: 'Patrick Hand SC', cursive; font-size: 20px; letter-spacing: .12em; cursor: {{ playCursor }}; box-shadow: 5px 6px 0 {{ playShadow }};" style-hover="background: {{ playHoverBg }}; color: {{ playHoverFg }};">
+            <button type="button" id="play" aria-pressed="{{ playingStr }}" onClick="{{ toggle }}" style="min-height: 48px; padding: 6px 16px; border: 3px solid #2a2622; background: {{ playBg }}; color: {{ playFg }}; display: flex; align-items: center; justify-content: center; gap: 12px; font-family: 'Patrick Hand SC', cursive; font-size: 17px; letter-spacing: .12em; cursor: {{ playCursor }}; box-shadow: 4px 5px 0 {{ playShadow }};" style-hover="background: {{ playHoverBg }}; color: {{ playHoverFg }};">
               <span style="display: inline-flex; width: 18px; height: 18px; align-items: center; justify-content: center;">{{ playGlyph }}</span>
               <span>{{ playText }}</span>
             </button>
           </div>
           <div style="display: flex; flex-direction: column; gap: 6px;">
             <div style="font-family: 'Patrick Hand SC', cursive; font-size: 12px; letter-spacing: .16em; color: #8a8378;">HEAR THE DIFFERENCE · FLIP IT</div>
-            <div role="radiogroup" aria-label="Schmear on or off" style="display: flex; min-height: 60px; border: 3px solid #2a2622; background: #fbf7ee; opacity: {{ abOp }};">
-              <button type="button" role="radio" aria-checked="{{ dryStr }}" data-bypass="true" onClick="{{ setDry }}" style="flex: 1; min-width: 0; border: 0; border-right: 3px solid #2a2622; background: {{ dryBg }}; color: {{ dryFg }}; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 2px; padding: 6px 8px; font-family: 'Patrick Hand SC', cursive; letter-spacing: .12em; cursor: pointer;">
-                <span style="font-size: 13px; opacity: .7;">A</span>
-                <span style="font-size: 18px; white-space: nowrap;">WITHOUT</span>
+            <div role="radiogroup" aria-label="Schmear on or off" style="display: flex; min-height: 48px; border: 3px solid #2a2622; background: #fbf7ee; opacity: {{ abOp }};">
+              <button type="button" role="radio" aria-checked="{{ dryStr }}" data-bypass="true" onClick="{{ setDry }}" style="flex: 1; min-width: 0; border: 0; border-right: 3px solid #2a2622; background: {{ dryBg }}; color: {{ dryFg }}; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 1px; padding: 3px 8px; font-family: 'Patrick Hand SC', cursive; letter-spacing: .12em; cursor: pointer;">
+                <span style="font-size: 11px; opacity: .7;">A</span>
+                <span style="font-size: 15px; white-space: nowrap;">WITHOUT</span>
               </button>
-              <button type="button" role="radio" aria-checked="{{ wetStr }}" data-bypass="false" onClick="{{ setWet }}" style="flex: 1; min-width: 0; border: 0; background: {{ wetBg }}; color: {{ wetFg }}; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 2px; padding: 6px 8px; font-family: 'Patrick Hand SC', cursive; letter-spacing: .12em; cursor: pointer;">
-                <span style="font-size: 13px; opacity: .7;">B</span>
-                <span style="font-size: 18px; white-space: nowrap;">WITH SCHMEAR</span>
+              <button type="button" role="radio" aria-checked="{{ wetStr }}" data-bypass="false" onClick="{{ setWet }}" style="flex: 1; min-width: 0; border: 0; background: {{ wetBg }}; color: {{ wetFg }}; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 1px; padding: 3px 8px; font-family: 'Patrick Hand SC', cursive; letter-spacing: .12em; cursor: pointer;">
+                <span style="font-size: 11px; opacity: .7;">B</span>
+                <span style="font-size: 15px; white-space: nowrap;">WITH SCHMEAR</span>
               </button>
             </div>
           </div>
         </div>
 
-        <div style="display: flex; gap: 10px; align-items: flex-start; font-size: 15px; line-height: 1.4; color: #4a443d; text-wrap: pretty;">
+        <div style="display: flex; gap: 10px; align-items: flex-start; font-size: 14px; line-height: 1.35; color: #4a443d; text-wrap: pretty;">
           <svg width="20" height="20" viewBox="0 0 20 20" style="flex: none; margin-top: 1px;"><path d="M 3 12 V 10 a 7 7 0 0 1 14 0 v 2" fill="none" stroke="#2a2622" stroke-width="2.2" stroke-linecap="round"></path><rect x="2" y="11" width="4.5" height="6" rx="1" fill="#2a2622"></rect><rect x="13.5" y="11" width="4.5" height="6" rx="1" fill="#2a2622"></rect></svg>
           <div>Try both flavors: LOX for detune, BERRY for chorus. Schmear is stereo width. Listen on headphones or two speakers. A phone speaker is mono, so it will sound like nothing is happening.</div>
         </div>
@@ -212,13 +212,13 @@ class Component extends DCLogic {
     const primary = idle || loading;
     return {
       clipCols: 'repeat(' + (s.cols ?? 5) + ', minmax(0, 1fr))',
-      swipe: (s.w ?? 900) < 470, rackMin: (s.w ?? 900) < 470 ? '440px' : 'auto',   // demo pin: JJG Vocals' phone layout (2026-11-13, Justin)
+      swipe: (s.w ?? 900) < 345, rackMin: (s.w ?? 900) < 345 ? '440px' : 'auto',   // demo pin: JJG Vocals' phone layout (2026-11-13, Justin)
       root: this.root, status, clip: s.clip, bypass: s.bypass, onParam: this.onParam,
       chrome: !embed, wrapPad: embed ? '0' : '48px 20px 64px', wrapMinH: embed ? '0' : '100vh', wrapBg: embed ? 'transparent' : PAPER,
       unsupported, supported: !unsupported, failMsg: s.failMsg,
       veil: idle || loading || unsupported,
       statusLine: unsupported ? 'NO AUDIO IN THIS BROWSER' : idle ? 'NOT STARTED' : loading ? 'LOADING' : playing ? 'PLAYING · ' + clipLabel : 'STOPPED',
-      clipSize: (s.cols ?? 5) <= 2 ? '14px' : '15px',
+      clipSize: (s.cols ?? 5) <= 2 ? '13px' : '14px',
       groups: GROUPS.map(g => { const on = g.id === grp.id; return { id: g.id, label: tiny ? g.short : g.label, onStr: on ? 'true' : 'false', pick: this.pickGroup(g.id), holdsClip: g.id === curClip.group && !on, bg: on ? INK : PAPER, fg: on ? PAPER : INK, hoverBg: on ? INK : TOAST }; }),
       clips: CLIPS.filter(c => c.group === grp.id).map(c => { const on = c.id === s.clip; return { id: c.id, label: (s.cols ?? 5) <= 2 ? c.short : c.label, onStr: on ? 'true' : 'false', pick: this.pick(c.id), bg: on ? INK : PAPER, fg: on ? PAPER : INK, hoverBg: on ? INK : TOAST }; }),
       playLabel: idle ? 'STEP 1 · START HERE' : loading ? 'LOADING THE ENGINE AND CLIP' : playing ? 'LOOPING' : 'READY',
