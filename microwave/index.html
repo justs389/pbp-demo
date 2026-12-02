@@ -7,6 +7,25 @@
 <meta name="robots" content="noindex">
 <style>html { -webkit-text-size-adjust: 100%; text-size-adjust: 100%; }</style>
 <script>if (window.parent !== window) document.documentElement.classList.add("pb-embed");</script>
+<script>
+if (window.parent !== window) (function () {
+  var s = null;
+  addEventListener('touchstart', function (e) {
+    s = null; if (e.touches.length !== 1) return;
+    for (var n = e.target; n; n = n.parentElement) {
+      var c = getComputedStyle(n);
+      if (c.touchAction === 'none') return;
+      if (n !== document.body) if (n !== document.documentElement) if (n.scrollWidth > n.clientWidth + 2) if (/(auto|scroll)/.test(c.overflowX)) return;
+    }
+    s = { x: e.touches[0].clientX, y: e.touches[0].clientY };
+  }, { passive: true });
+  addEventListener('touchend', function (e) {
+    var t = e.changedTouches[0], a = s; s = null; if (!a || !t) return;
+    var dx = t.clientX - a.x, dy = t.clientY - a.y;
+    if (Math.abs(dx) > 70 && Math.abs(dx) > Math.abs(dy) * 2) parent.postMessage({ type: 'pbp-swipe', dir: dx < 0 ? 1 : -1 }, '*');
+  }, { passive: true });
+})();
+</script>
 <style>html.pb-embed, html.pb-embed body { margin: 0 !important; overflow: hidden !important; background: transparent !important; }</style>
 <script>window.__resources={"https://unpkg.com/react@18.3.1/umd/react.production.min.js":"./vendor/react.production.min.js","https://unpkg.com/react-dom@18.3.1/umd/react-dom.production.min.js":"./vendor/react-dom.production.min.js"};</script>
 <script src="./support.js"></script>
